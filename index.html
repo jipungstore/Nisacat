@@ -206,15 +206,44 @@ const penuh = u => u ? new URL(u, 'https://www.tikwm.com').href : '';
 
 // Tiap platform mengembalikan bentuk data yang sama
 const AMBIL = {
-  async tiktok(link){
-    const r = await fetch(API, {method:'POST', body:new URLSearchParams({url:link})});
-    const j = await r.json();
-    if(j.code !== 0 || !j.data) throw new Error(j.msg);
-    const d = j.data, a = d.author || {};
-    return { id:d.id, thumb:penuh(d.origin_cover || d.cover), foto:penuh(a.avatar), nama:a.nickname, user:a.unique_id,
-      angka:[['Like', d.digg_count], ['Komentar', d.comment_count], ['Dibagikan', d.share_count]], caption:d.title,
-      video: d.images && d.images.length ? '' : penuh(d.play), audio:penuh(d.music || (d.music_info && d.music_info.play)) };
-  },
+  
+async tiktok(link){
+  const r = await fetch(
+    'https://nisacat-api.adrianskuy17.workers.dev/api/tiktok',
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ url: link })
+    }
+  );
+
+  const j = await r.json();
+
+  if (!r.ok || !j.success || !j.data) {
+    throw new Error(j.message || 'Gagal mengambil data TikTok');
+  }
+
+  const d = j.data, a = d.author || {};
+
+  return {
+    id: d.id,
+    thumb: penuh(d.origin_cover || d.cover),
+    foto: penuh(a.avatar),
+    nama: a.nickname,
+    user: a.unique_id,
+    angka: [
+      ['Like', d.digg_count],
+      ['Komentar', d.comment_count],
+      ['Dibagikan', d.share_count]
+    ],
+    caption: d.title,
+    video: d.images && d.images.length ? '' : penuh(d.play),
+    audio: penuh(d.music || (d.music_info && d.music_info.play))
+  };
+},
+
   async x(link){
     const id = (link.match(/status(?:es)?\/(\d+)/) || [])[1];
     if(!id) throw new Error('link');
