@@ -94,6 +94,20 @@ h3{font-size:16px;font-weight:500;margin-bottom:4px}
 button:disabled{opacity:.6}
 .hakcipta{max-width:480px;margin:0 auto;padding:18px 20px 24px;border-top:1px solid #ffd0e3;text-align:center;font-size:12px;line-height:1.7;color:#a86b88}
 .hakcipta b{color:#e0317f;font-weight:500}
+/* Tampilan desktop: aktif otomatis di layar lebar */
+@media (min-width:960px){
+:root{--u:calc(560px / 941)}
+.lobby{min-height:100vh}
+.isi{width:920px;display:grid;grid-template-columns:560px 320px;column-gap:40px;align-content:start;padding-bottom:calc(var(--u) * 340)}
+header{grid-column:1/-1}
+.isi>.logo-besar,.isi>h1,.isi>.deskripsi,.isi>.dok,.isi>.platform,.isi>.sementara,.isi>.pesan{grid-column:1}
+.isi>.donasi{grid-column:2;grid-row:2/span 7;align-self:start;width:320px;margin:40px 0 0}
+.tutorial,.hakcipta{max-width:960px}
+.tutorial ol{grid-template-columns:1fr 1fr}
+.hasil{max-width:520px}
+.halaman article{max-width:720px}
+.unduh:hover,.aksi:hover,.donasi a:hover,.menu-btn:hover{filter:brightness(1.06)}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
