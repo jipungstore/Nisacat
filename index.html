@@ -95,6 +95,10 @@ h3{font-size:16px;font-weight:500;margin-bottom:4px}
 button:disabled{opacity:.6}
 .hakcipta{max-width:480px;margin:0 auto;padding:18px 20px 24px;border-top:1px solid #ffd0e3;text-align:center;font-size:12px;line-height:1.7;color:#a86b88}
 .hakcipta b{color:#e0317f;font-weight:500}
+.zona-iklan{position:fixed;inset:auto 0 0;z-index:20;height:50vh;min-height:180px;max-height:420px;padding:52px 12px 12px;background:#fff;box-shadow:0 -8px 28px rgba(58,26,43,.2);transform:translateY(100%);visibility:hidden;transition:transform .25s,visibility .25s}
+.zona-iklan.tampil{transform:none;visibility:visible}
+.isi-iklan{width:100%;height:100%;overflow:auto}
+.tutup-iklan{position:absolute;top:8px;right:12px;z-index:1;min-width:72px;height:40px;padding:0 12px;border-radius:20px;background:#fff0f6;color:#e0317f;font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1px #ffc2da}
 /* Tampilan desktop: aktif otomatis di layar lebar */
 @media (min-width:960px){
 :root{--u:calc(560px / 941)}
@@ -215,6 +219,11 @@ header{grid-column:1/-1}
 <button type="button" class="item" data-buka="kontak">Kontak</button>
 </nav>
 </div>
+
+<section class="zona-iklan" id="zonaIklan" aria-label="Iklan" aria-hidden="true">
+  <div class="isi-iklan" id="isiIklan"></div>
+  <button type="button" class="tutup-iklan" id="tutupIklan" aria-label="Tutup iklan">Tutup ×</button>
+</section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
@@ -408,6 +417,38 @@ tampil();
 document.querySelectorAll('[data-buka]').forEach(b => b.onclick = () => {
   menu(false);
   location.hash = b.dataset.buka;
+});
+
+const zonaIklan = $('zonaIklan');
+const inputLink = $('link');
+let iklanDimuat = false;
+let iklanDitutup = false;
+function tampilkanIklan(){
+  if(iklanDitutup || !inputLink.value.trim()) return;
+  zonaIklan.classList.add('tampil');
+  zonaIklan.setAttribute('aria-hidden', 'false');
+  if(iklanDimuat) return;
+  iklanDimuat = true;
+  const pemuatIklan = document.createElement('script');
+  pemuatIklan.textContent = String.raw`(function(avztv){
+var d = document,
+    s = d.createElement('script'),
+    l = d.currentScript || d.scripts[d.scripts.length - 1];
+s.settings = avztv || {};
+s.src = "\/\/quarrelsomebitter.com\/b.XRVFsXdCG\/l\/0_YlWEcN\/Seum\/9au\/ZhUqlikIPATdcO3eMPzwcm3eN\/j-E\/tGNizwcLzpNxzFcT2mN\/Qp";
+s.async = true;
+s.referrerPolicy = 'no-referrer-when-downgrade';
+l.parentNode.insertBefore(s, l);
+})({})`;
+  $('isiIklan').appendChild(pemuatIklan);
+}
+inputLink.addEventListener('input', tampilkanIklan);
+inputLink.addEventListener('paste', () => setTimeout(tampilkanIklan, 0));
+$('tutupIklan').addEventListener('click', () => {
+  iklanDitutup = true;
+  zonaIklan.classList.remove('tampil');
+  zonaIklan.setAttribute('aria-hidden', 'true');
+  inputLink.focus({preventScroll:true});
 });
 </script>
 
