@@ -45,7 +45,7 @@ header>*{position:absolute}
 .platform{display:flex;justify-content:center;gap:calc(var(--u) * 66);margin-top:calc(var(--u) * 68);list-style:none}
 .platform li{width:calc(var(--u) * 58);height:calc(var(--u) * 58);display:flex;align-items:center;justify-content:center;font-size:calc(var(--u) * 52);color:#e0317f;opacity:.85;transition:opacity .2s}
 .platform.pilih li{opacity:.25}
-.platform.pilih li.aktif{opacity:1;filter:drop-shadow(0 0 5px #ff9cc6)}
+.platform.pilih li.aktif{opacity:1;filter: brightness(1.10) drop-shadow(0 0 6px rgba(255,255,255,.28));}
 .platform li:not([data-p="tiktok"]){opacity:.3}
 .sementara{width:max-content;max-width:92%;margin:calc(var(--u) * 40) auto 0;padding:8px 14px;border-radius:20px;text-align:center;font-size:12px;color:#7a4a63;background:#fff5f9;box-shadow:inset 0 0 0 1px #ffc2da}
 .sementara b{font-weight:500;color:#e0317f}
@@ -129,7 +129,7 @@ header{grid-column:1/-1}
 
     <svg class="logo-besar" viewBox="0 0 157 144" aria-hidden="true"><use href="#logo"/></svg>
     <h1><svg class="judul" viewBox="0 0 470 92" aria-label="Nisacat"><text x="0" y="90" font-size="114" textLength="470" lengthAdjust="spacingAndGlyphs" fill="#b0175c">Nisa<tspan fill="#ff4f9a">cat</tspan></text></svg></h1>
-    <p class="deskripsi">Download video dan audio dari 6 platform,<br>dengan mudah dan <b>praktis</b>.</p>
+    <p class="deskripsi">Download video dan audio dengan mudah dan tanpa Watermark</p>
 
     <div class="dok" id="dok"><div class="bar"><div class="kolom">
       <svg viewBox="0 0 24 24" fill="none" stroke="#e0317f" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.500 1.500M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.500-1.500"/></svg>
@@ -147,7 +147,6 @@ header{grid-column:1/-1}
       <li data-p="x" title="X" aria-label="X"><i class="fa-brands fa-x-twitter"></i></li>
       <li data-p="pinterest" title="Pinterest" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></li>
     </ul>
-    <p class="sementara"><b>6 platform didukung:</b> TikTok, Instagram, YouTube, Facebook, X, dan Pinterest.</p>
     <p class="pesan" id="pesan" role="status"></p>
     <div class="donasi">
       <h2>Dukung NisaCat <svg class="hati" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7.500-10 13z"/></svg></h2>
@@ -192,7 +191,7 @@ header{grid-column:1/-1}
 <button type="button" class="item" data-buka="ketentuan">Terms of Service</button>
 <button type="button" class="item" data-buka="kontak">Kontak</button>
 </section>
-<section class="halaman" id="hal-tentang" hidden><article><button type="button" class="kembali" data-buka="home">← Kembali</button><h2>Tentang Nisacat</h2><p>Nisacat adalah layanan berbasis web untuk membantu pengguna mengakses dan mengunduh media dari sumber yang didukung dan diizinkan.</p><h3>Status layanan</h3><p>Sementara ini Nisacat hanya melayani unduhan dari TikTok. Platform lain belum tersedia.</p></article></section>
+<section class="halaman" id="hal-tentang" hidden><article><button type="button" class="kembali" data-buka="home">← Kembali</button><h2>Tentang Nisacat</h2><p>NisaCat adalah layanan berbasis web untuk membantu pengguna mengunduh video dan audio dari enam platform: TikTok, Instagram, YouTube, Facebook, X, dan Pinterest.</p><h3>Status layanan</h3><p>NisaCat menggunakan Cloudflare Worker untuk memproses link dari platform yang didukung. Ketersediaan hasil unduhan bergantung pada jenis konten, pengaturan privasi, dan respons layanan API. Tidak semua link selalu dapat diproses.</p></article></section>
 <section class="halaman" id="hal-privasi" hidden><article><button type="button" class="kembali" data-buka="home">← Kembali</button><h2>Privacy Policy</h2><p>Diperbarui 13 Desember 2026.</p><h3>Informasi yang dikumpulkan</h3><p>Nisacat tidak meminta pembuatan akun. NisaCat dapat memproses link dari TikTok, Instagram, YouTube, Facebook, X, dan Pinterest. Link yang Anda proses dikirim dari perangkat Anda ke layanan Nisacat di Cloudflare Workers untuk diambil datanya, dan dapat diteruskan ke penyedia data pihak ketiga. Jika Anda menghubungi kami, kami menerima nomor atau email serta isi pesan Anda.</p><h3>Penggunaan data</h3><p>Data kontak hanya digunakan untuk membalas pesan Anda.</p><h3>Cookies</h3><p>Nisacat tidak memasang cookies sendiri.</p><h3>Keamanan</h3><p>Kami berupaya menjaga data Anda, tetapi tidak ada layanan internet yang sepenuhnya bebas risiko.</p><h3>Layanan pihak ketiga</h3><p>Situs memakai Cloudflare Workers, penyedia data pihak ketiga, server media TikTok, Google Fonts, dan cdnjs. Penyedia tersebut dan penyedia hosting dapat menerima alamat IP Anda. Tombol dukungan membuka Sociabuzz. WhatsApp, email, dan Sociabuzz mengikuti kebijakan masing-masing.</p><h3>Hak pengguna</h3><p>Anda dapat meminta melihat, memperbaiki, atau menghapus data yang pernah Anda kirim.</p><h3>Kontak</h3><p>Kirim pertanyaan privasi ke <a href="mailto:adrianskuy17@gmail.com">adrianskuy17@gmail.com</a>.</p></article></section>
 <section class="halaman" id="hal-ketentuan" hidden><article><button type="button" class="kembali" data-buka="home">← Kembali</button><h2>Terms of Service</h2><h3>Penggunaan yang diizinkan</h3><p>Gunakan Nisacat hanya untuk konten milik Anda atau konten yang boleh Anda unduh dengan izin pemiliknya.</p><h3>Hak cipta</h3><p>Hak atas konten tetap milik pemiliknya. Jangan mengunggah ulang atau menjualnya tanpa izin.</p><h3>Ketentuan platform</h3><p>Anda wajib mematuhi ketentuan platform asal konten.</p><h3>Ketersediaan layanan</h3><p>NisaCat mendukung link TikTok, Instagram, YouTube, Facebook, X, dan Pinterest. Layanan dapat berubah atau berhenti, dan tidak semua link dapat diproses.</p><h3>Tanggung jawab</h3><p>Anda bertanggung jawab atas penggunaan hasil unduhan.</p></article></section>
 <section class="halaman" id="hal-kontak" hidden><article><button type="button" class="kembali" data-buka="home">← Kembali</button><h2>Kontak</h2><div class="kontak">Adrian / Nisacat<br>WhatsApp: +6285134662506<br>Email: adrianskuy17@gmail.com
