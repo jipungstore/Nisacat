@@ -53,13 +53,13 @@ header>*{position:absolute}
 .sementara b{font-weight:500;color:#e0317f}
 .pesan:empty{display:none}
 .pesan{margin:12px auto 0;padding:0 16px;text-align:center;font-size:13px;line-height:1.5;color:#7a4a63}
-.donasi{position:relative;width:min(80%,320px);margin:18px auto 0;padding:28px 20px 22px;border-radius:24px;overflow:hidden;text-align:center;color:#fff;background:radial-gradient(120% 45% at 0 0,rgba(255,255,255,.3) 0 32%,transparent 33%),radial-gradient(90% 40% at 100% 100%,rgba(255,255,255,.3) 0 36%,transparent 37%),#ff7a14}
-.donasi::before{content:"";position:absolute;inset:6px;border:1.5px solid rgba(255,255,255,.85);border-radius:19px;pointer-events:none}
-.donasi h2{font-size:clamp(19px,6vw,24px);margin-bottom:2px}
-.donasi p{font-size:15px}
-.donasi img{display:block;width:88%;margin:14px auto;border-radius:18px;background:#fff}
-.donasi .terima{font-size:13px;font-style:italic}
-.donasi a{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin-top:14px;border-radius:30px;background:#fff;color:#f26500;font-size:17px;font-weight:500;text-decoration:none}
+.ruang-iklan{height:clamp(150px,24vh,240px)}
+.donasi{position:relative;width:min(92%,520px);margin:0 auto;padding:28px 22px 22px;border:1.5px solid #ff8a00;border-radius:30px;text-align:center;color:#f7f7fa;background:#080b14;box-shadow:0 0 26px rgba(255,115,0,.18)}
+.donasi h2{font-size:clamp(23px,6vw,30px);margin-bottom:8px}
+.donasi h2 span{color:#ff9500}
+.donasi>p{font-size:15px;line-height:1.5;color:#d4d5dc}
+.donasi a{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin:20px auto 16px;padding:8px 20px;border-radius:30px;background:linear-gradient(105deg,#ff6d00,#ff9b00);color:#fff;font-size:19px;font-weight:500;text-decoration:none;box-shadow:0 0 24px rgba(255,115,0,.3)}
+.donasi .catatan{padding-top:14px;border-top:1px solid rgba(255,149,0,.45);font-size:13px;color:#aeb0bb}
 .hati{width:1em;height:1em;fill:currentColor;vertical-align:-.1em}
 .tirai{position:fixed;inset:0;z-index:5;background:rgba(70,10,40,.4);opacity:0;visibility:hidden;transition:.25s}
 .laci{position:absolute;top:0;right:0;bottom:0;width:min(82vw,320px);background:#fff5f9;padding:16px;overflow-y:auto;transform:translateX(100%);transition:transform .25s}
@@ -107,7 +107,8 @@ button:disabled{opacity:.6}
 .isi{width:920px;display:grid;grid-template-columns:560px 320px;column-gap:40px;align-content:start;padding-bottom:calc(var(--u) * 340)}
 header{grid-column:1/-1}
 .isi>.logo-besar,.isi>h1,.isi>.deskripsi,.isi>.dok,.isi>.platform,.isi>.sementara,.isi>.pesan{grid-column:1}
-.isi>.donasi{grid-column:2;grid-row:2/span 7;align-self:start;width:320px;margin:40px 0 0}
+.isi>.ruang-iklan{grid-column:1;grid-row:8;height:240px}
+.isi>.donasi{grid-column:2;grid-row:8;align-self:start;width:320px;margin:30px 0 0;padding:24px 18px 20px}
 .tutorial,.hakcipta{max-width:960px}
 .tutorial ol{grid-template-columns:1fr 1fr}
 .hasil{max-width:520px}
@@ -154,12 +155,12 @@ header{grid-column:1/-1}
       <li data-p="pinterest" title="Pinterest" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></li>
     </ul>
     <p class="pesan" id="pesan" role="status"></p>
+    <div class="ruang-iklan" aria-hidden="true"></div>
     <div class="donasi">
-      <h2>Dukung NisaCat <svg class="hati" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7.500-10 13z"/></svg></h2>
-      <p>Scan untuk berdonasi</p>
-      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIAAQAAAADcA+lXAAAC3ElEQVR42u3dTW7iQBDF8fcAieycG5CbeG4GvhncBN+A7IiE82bh9geZ4DCazSz+vTOQ36KlUndVlzuO/m2sBAAAAAAAAAAAAAAAAAAAAPC/A0oZ5+mjdRJtk+Si/fRNlcP0m2r4OyYRAOAPYAiPg9Ra0sne5dC5jqT6cwizJPlkEgEAloAP236VpF304V/ORc02Z+WqU/lha9u/mEQAgCeB1trmKL370Nl2laNzYRIBABbG5ttPd9GH685VJLVv+rDMJAIAPA2UmoNKziSn9aFznVxVd8MGMMmRSQQAWFqZxrVnPVQkVlWabVqPTU+dmUQAgAfDC92BWVUXdRspwwOTCACwEDFfzpmm06T6c7YBPDoX7W/apX8I50wAAA+CKfkaMlOY3aVJ/TkTh7YAAAsr03ZeAN/mOC5TufbL1P52F30EEwDAg5VJkpPkpt34cFj3h7YaO4jY5gEAPBFM9eeYM81D5v5BqlmZAAB+2OZNydBQgNiXr8mZAAD+IpiGnV1ZmYYT3CF+VEoTrEwAAE9t82ZlhvlDX5pYl9IeORMAwA/AaaUq3uasvje8ijfaxS99NpWbdrG95xUMAIDHQOt+/9Y6N0m5Su5fDjx5eDmjse1cpfSNekwiAMC3QB8lu3jT50yN/Sp1rqfXbqei+YVJBAB4WIDItVQWpjQpOayTjOdMt9I1Ts4EALAYTFP8nMs2r0RW3w4xW8C4AwIA4HEw3Y3z2EGk9fhQ3ffDEkwAAI8KEOPYSPJLyYw6v8lVmpWkprz9VIecCQBgeZvX3060vu+AOM+bHs50QAAA/AxMtxO17juIpnMmSe+2/abh3iImEQDgKWDY5u1van1Xc/CLTuacCQDgWSDXEjKd6wxX5TW2y1UrrEwAAAvAvLd1WJmaTb/na1Z690HltXUmEQBgqQAxjvWshXw8ZxobXUXXOADAt7kR/7sQAAAAAAAAAAAAAAAAAAAA4MfxG3Lf5SGWzCmNAAAAAElFTkSuQmCC" alt="QR donasi Nisacat di Sociabuzz">
-      <p class="terima">Terima kasih atas dukunganmu <svg class="hati" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7.500-10 13z"/></svg></p>
-      <a href="https://sociabuzz.com/jipungstore/tribe" target="_blank" rel="noopener"><svg class="hati" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7.500-10 13z"/></svg> Dukung Sekarang</a>
+      <h2>Dukung <span>NisaCat</span></h2>
+      <p>Bantu NisaCat terus berkembang agar tetap gratis untuk semua.</p>
+      <a href="https://sociabuzz.com/jipungstore/tribe" target="_blank" rel="noopener">Donasi Sekarang</a>
+      <p class="catatan">Donasi sukarela melalui Sociabuzz. Tidak wajib.</p>
     </div>
 
   </div>
