@@ -32,16 +32,6 @@ header>*{position:absolute}
 .menu-btn i{width:calc(var(--u) * 42);height:max(2px,calc(var(--u) * 5));background:#e0317f;border-radius:3px}
 .logo-besar,.judul{display:block;margin:0 auto;position:relative;left:calc(var(--u) * 6)}
 .logo-besar{width:calc(var(--u) * 190);margin-top:calc(var(--u) * 48)}
-.logo-besar .kepala{transform-box:fill-box;transform-origin:50% 70%}
-.logo-besar.mencari .kepala{animation:cari 3.2s ease-in-out infinite}
-.logo-besar.terisi .kepala{animation:angguk .55s ease-in-out 2}
-.logo-besar .mata{transform-box:fill-box;transform-origin:center;animation:kedip 4.5s infinite}
-.logo-besar .pupil{animation:lirik 3.2s ease-in-out infinite}
-.logo-besar.terisi .pupil{animation:none}
-@keyframes cari{0%,100%{transform:rotate(0)}20%{transform:rotate(-2deg)}45%{transform:rotate(1deg) translateY(1px)}70%{transform:rotate(2deg)}}
-@keyframes angguk{0%,100%{transform:rotate(0) translateY(0)}35%{transform:rotate(-3deg) translateY(2px)}70%{transform:rotate(2deg) translateY(-1px)}}
-@keyframes kedip{0%,43%,46%,76%,79%,100%{transform:scaleY(1)}44%,45%,77%,78%{transform:scaleY(.08)}}
-@keyframes lirik{0%,15%,100%{transform:translate(0,1px)}35%{transform:translate(2px,1px)}55%{transform:translate(-2px,1px)}75%{transform:translate(0,2px)}}
 .judul{width:calc(var(--u) * 470);margin-top:calc(var(--u) * 10)}
 .deskripsi{margin-top:calc(var(--u) * 23);text-align:center;font-size:calc(var(--u) * 33);line-height:calc(var(--u) * 42);color:#7a4a63;white-space:nowrap}
 .deskripsi b{font-weight:400;color:#e0317f}
@@ -123,7 +113,7 @@ header{grid-column:1/-1}
 .halaman article{max-width:720px}
 .unduh:hover,.aksi:hover,.donasi a:hover,.menu-btn:hover{filter:brightness(1.06)}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.logo-besar .kepala,.logo-besar .mata,.logo-besar .pupil{animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -142,15 +132,7 @@ header{grid-column:1/-1}
       <button type="button" class="menu-btn" id="bukaMenu" aria-label="Buka menu"><i></i><i></i><i></i></button>
     </header>
 
-    <svg class="logo-besar mencari" id="logoBesar" viewBox="0 0 157 144" aria-hidden="true">
-      <g class="kepala">
-        <path d="M18 48V14Q18 4 27 9L58 32H99L130 9Q139 4 139 14V118Q139 138 119 138H38Q18 138 18 118Z" fill="#ff5fa2"/>
-        <g class="mata"><circle cx="52" cy="78" r="9" fill="#fff"/><circle class="pupil" cx="52" cy="78" r="3.2" fill="#b0175c"/></g>
-        <g class="mata"><circle cx="105" cy="78" r="9" fill="#fff"/><circle class="pupil" cx="105" cy="78" r="3.2" fill="#b0175c"/></g>
-        <path d="M71 93H86L78.5 102Z" fill="#fff"/>
-        <path d="M30 99H50M30 113H50M107 99H127M107 113H127" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-      </g>
-    </svg>
+    <svg class="logo-besar" viewBox="0 0 157 144" aria-hidden="true"><use href="#logo"/></svg>
     <h1><svg class="judul" viewBox="0 0 470 92" aria-label="Nisacat"><text x="0" y="90" font-size="114" textLength="470" lengthAdjust="spacingAndGlyphs" fill="#b0175c">Nisa<tspan fill="#ff4f9a">cat</tspan></text></svg></h1>
     <p class="deskripsi">Download video dan audio dengan mudah dan tanpa Watermark</p>
 
@@ -372,12 +354,7 @@ async function simpan(tombol, url, nama){
   }
   tombol.disabled = false;
 }
-$('link').addEventListener('input', () => {
-  const terisi = !!$('link').value.trim();
-  $('logoBesar').classList.toggle('mencari', !terisi);
-  $('logoBesar').classList.toggle('terisi', terisi);
-  tandai(); $('pesan').textContent = '';
-});
+$('link').addEventListener('input', () => { tandai(); $('pesan').textContent = ''; });
 $('link').addEventListener('keydown', e => { if(e.key === 'Enter') proses(); });
 $('unduh').onclick = proses;
 
