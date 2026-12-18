@@ -53,7 +53,6 @@ header>*{position:absolute}
 .sementara b{font-weight:500;color:#e0317f}
 .pesan:empty{display:none}
 .pesan{margin:12px auto 0;padding:0 16px;text-align:center;font-size:13px;line-height:1.5;color:#7a4a63}
-.slot-iklan{width:100%;min-height:280px;margin-top:36px}
 .donasi{display:block;width:min(92%,680px);margin:32px auto 0;line-height:0}
 .donasi img{display:block;width:100%;height:auto;border-radius:20px}
 .hati{width:1em;height:1em;fill:currentColor;vertical-align:-.1em}
@@ -100,20 +99,14 @@ h3{font-size:16px;font-weight:500;margin-bottom:4px}
 button:disabled{opacity:.6}
 .hakcipta{max-width:480px;margin:0 auto;padding:18px 20px 24px;border-top:1px solid #ffd0e3;text-align:center;font-size:12px;line-height:1.7;color:#a86b88}
 .hakcipta b{color:#e0317f;font-weight:500}
-.zona-iklan-inline{width:calc(var(--u) * 872);min-height:250px;margin:calc(var(--u) * 28) auto 0;padding:12px;border-radius:20px;background:#fff5f9;box-shadow:inset 0 0 0 1px #ffc2da}
-.isi-iklan-inline{width:100%;min-height:226px;overflow:auto}
-.zona-iklan{position:fixed;inset:auto 0 0;z-index:20;height:50vh;min-height:180px;max-height:420px;padding:52px 12px 12px;background:#fff;box-shadow:0 -8px 28px rgba(58,26,43,.2);transform:translateY(100%);visibility:hidden;transition:transform .25s,visibility .25s}
-.zona-iklan.tampil{transform:none;visibility:visible}
-.isi-iklan{width:100%;height:100%;overflow:auto}
-.tutup-iklan{position:absolute;top:8px;right:12px;z-index:1;min-width:72px;height:40px;padding:0 12px;border-radius:20px;background:#fff0f6;color:#e0317f;font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1px #ffc2da}
 /* Tampilan desktop: aktif otomatis di layar lebar */
 @media (min-width:960px){
 :root{--u:calc(560px / 941)}
 .lobby{min-height:100vh}
 .isi{width:920px;display:grid;grid-template-columns:560px 320px;column-gap:40px;align-content:start;padding-bottom:calc(var(--u) * 340)}
 header{grid-column:1/-1}
-.isi>.logo-besar,.isi>h1,.isi>.deskripsi,.isi>.dok,.isi>.zona-iklan-inline,.isi>.platform,.isi>.sementara,.isi>.pesan,.isi>.slot-iklan{grid-column:1}
-.isi>.slot-iklan,.isi>.donasi{grid-column:1/-1}
+.isi>.logo-besar,.isi>h1,.isi>.deskripsi,.isi>.dok,.isi>.platform,.isi>.sementara,.isi>.pesan{grid-column:1}
+.isi>.donasi{grid-column:1/-1}
 .isi>.donasi{justify-self:center;width:min(92%,680px);margin:32px auto 0}
 .tutorial,.hakcipta{max-width:960px}
 .tutorial ol{grid-template-columns:1fr 1fr}
@@ -152,23 +145,6 @@ header{grid-column:1/-1}
       </button>
     </div></div></div>
 
-    <section class="zona-iklan-inline" aria-label="Iklan">
-      <div class="isi-iklan-inline">
-        <script>
-        (function(oygl){
-        var d = document,
-            s = d.createElement('script'),
-            l = d.currentScript || d.scripts[d.scripts.length - 1];
-        s.settings = oygl || {};
-        s.src = "\/\/quarrelsomebitter.com\/b\/X.VesodeG\/l\/0xYUWCcr\/ne_m\/9\/uKZZUSlikRPxTzcP3-MgzTcN3NNGj\/EGt\/NUzWc\/zqNGzLcl2\/NTQI";
-        s.async = true;
-        s.referrerPolicy = 'no-referrer-when-downgrade';
-        l.parentNode.insertBefore(s, l);
-        })({})
-        </script>
-      </div>
-    </section>
-
     <ul class="platform" id="platform" aria-label="Pilih salah satu dari enam platform yang didukung">
       <li data-p="tiktok" title="TikTok" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></li>
       <li data-p="instagram" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></li>
@@ -178,7 +154,6 @@ header{grid-column:1/-1}
       <li data-p="pinterest" title="Pinterest" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></li>
     </ul>
     <p class="pesan" id="pesan" role="status"></p>
-    <div class="slot-iklan" aria-label="Ruang iklan"></div>
     <a class="donasi" href="https://sociabuzz.com/jipungstore/tribe" target="_blank" rel="noopener" aria-label="Donasi untuk anak yatim melalui Sociabuzz">
       <img src="assets/banner-donasi-anak-yatim.svg" alt="Donasi untuk Anak Yatim — Donasi Sekarang melalui Sociabuzz">
     </a>
@@ -257,11 +232,6 @@ header{grid-column:1/-1}
 <button type="button" class="item" data-buka="kontak">Kontak</button>
 </nav>
 </div>
-
-<section class="zona-iklan" id="zonaIklan" aria-label="Iklan" aria-hidden="true">
-  <div class="isi-iklan" id="isiIklan"></div>
-  <button type="button" class="tutup-iklan" id="tutupIklan" aria-label="Tutup iklan">Tutup ×</button>
-</section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
@@ -492,37 +462,6 @@ document.querySelectorAll('[data-buka]').forEach(b => b.onclick = () => {
   location.hash = b.dataset.buka;
 });
 
-const zonaIklan = $('zonaIklan');
-const inputLink = $('link');
-let iklanDimuat = false;
-let iklanDitutup = false;
-function tampilkanIklan(){
-  if(iklanDitutup || !inputLink.value.trim()) return;
-  zonaIklan.classList.add('tampil');
-  zonaIklan.setAttribute('aria-hidden', 'false');
-  if(iklanDimuat) return;
-  iklanDimuat = true;
-  const pemuatIklan = document.createElement('script');
-  pemuatIklan.textContent = String.raw`(function(avztv){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = avztv || {};
-s.src = "\/\/quarrelsomebitter.com\/b.XRVFsXdCG\/l\/0_YlWEcN\/Seum\/9au\/ZhUqlikIPATdcO3eMPzwcm3eN\/j-E\/tGNizwcLzpNxzFcT2mN\/Qp";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})`;
-  $('isiIklan').appendChild(pemuatIklan);
-}
-inputLink.addEventListener('input', tampilkanIklan);
-inputLink.addEventListener('paste', () => setTimeout(tampilkanIklan, 0));
-$('tutupIklan').addEventListener('click', () => {
-  iklanDitutup = true;
-  zonaIklan.classList.remove('tampil');
-  zonaIklan.setAttribute('aria-hidden', 'true');
-  inputLink.focus({preventScroll:true});
-});
 </script>
 
 <!-- Gambar gelombang dari referensi (baris panjang, tidak perlu diedit) -->
