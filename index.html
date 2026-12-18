@@ -100,17 +100,15 @@ h3{font-size:16px;font-weight:500;margin-bottom:4px}
 button:disabled{opacity:.6}
 .hakcipta{max-width:480px;margin:0 auto;padding:18px 20px 24px;border-top:1px solid #ffd0e3;text-align:center;font-size:12px;line-height:1.7;color:#a86b88}
 .hakcipta b{color:#e0317f;font-weight:500}
-.zona-iklan{position:fixed;inset:auto 0 0;z-index:20;height:50vh;min-height:180px;max-height:420px;padding:52px 12px 12px;background:#fff;box-shadow:0 -8px 28px rgba(58,26,43,.2);transform:translateY(100%);visibility:hidden;transition:transform .25s,visibility .25s}
-.zona-iklan.tampil{transform:none;visibility:visible}
-.isi-iklan{width:100%;height:100%;overflow:auto}
-.tutup-iklan{position:absolute;top:8px;right:12px;z-index:1;min-width:72px;height:40px;padding:0 12px;border-radius:20px;background:#fff0f6;color:#e0317f;font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1px #ffc2da}
+.zona-iklan{width:calc(var(--u) * 872);min-height:250px;margin:calc(var(--u) * 28) auto 0;padding:12px;border-radius:20px;background:#fff5f9;box-shadow:inset 0 0 0 1px #ffc2da}
+.isi-iklan{width:100%;min-height:226px;overflow:auto}
 /* Tampilan desktop: aktif otomatis di layar lebar */
 @media (min-width:960px){
 :root{--u:calc(560px / 941)}
 .lobby{min-height:100vh}
 .isi{width:920px;display:grid;grid-template-columns:560px 320px;column-gap:40px;align-content:start;padding-bottom:calc(var(--u) * 340)}
 header{grid-column:1/-1}
-.isi>.logo-besar,.isi>h1,.isi>.deskripsi,.isi>.dok,.isi>.platform,.isi>.sementara,.isi>.pesan,.isi>.slot-iklan{grid-column:1}
+.isi>.logo-besar,.isi>h1,.isi>.deskripsi,.isi>.dok,.isi>.zona-iklan,.isi>.platform,.isi>.sementara,.isi>.pesan,.isi>.slot-iklan{grid-column:1}
 .isi>.slot-iklan,.isi>.donasi{grid-column:1/-1}
 .isi>.donasi{justify-self:center;width:min(92%,680px);margin:32px auto 0}
 .tutorial,.hakcipta{max-width:960px}
@@ -149,6 +147,23 @@ header{grid-column:1/-1}
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></svg>Download
       </button>
     </div></div></div>
+
+    <section class="zona-iklan" aria-label="Iklan">
+      <div class="isi-iklan">
+        <script>
+        (function(oygl){
+        var d = document,
+            s = d.createElement('script'),
+            l = d.currentScript || d.scripts[d.scripts.length - 1];
+        s.settings = oygl || {};
+        s.src = "\/\/quarrelsomebitter.com\/b\/X.VesodeG\/l\/0xYUWCcr\/ne_m\/9\/uKZZUSlikRPxTzcP3-MgzTcN3NNGj\/EGt\/NUzWc\/zqNGzLcl2\/NTQI";
+        s.async = true;
+        s.referrerPolicy = 'no-referrer-when-downgrade';
+        l.parentNode.insertBefore(s, l);
+        })({})
+        </script>
+      </div>
+    </section>
 
     <ul class="platform" id="platform" aria-label="Pilih salah satu dari enam platform yang didukung">
       <li data-p="tiktok" title="TikTok" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></li>
@@ -216,7 +231,7 @@ header{grid-column:1/-1}
 <button type="button" class="item" data-buka="kontak">Kontak</button>
 </section>
 <section class="halaman" id="hal-tentang" hidden><article><button type="button" class="kembali" data-buka="home">← Kembali</button><h2>Tentang Nisacat</h2><p>NisaCat adalah layanan berbasis web untuk membantu pengguna mengunduh video dan audio dari enam platform: TikTok, Instagram, YouTube, Facebook, X, dan Pinterest.</p><h3>Status layanan</h3><p>NisaCat menggunakan Cloudflare Worker untuk memproses link dari platform yang didukung. Ketersediaan hasil unduhan bergantung pada jenis konten, pengaturan privasi, dan respons layanan API. Tidak semua link selalu dapat diproses.</p></article></section>
-<section class="halaman" id="hal-privasi" hidden><article><button type="button" class="kembali" data-buka="home">← Kembali</button><h2>Privacy Policy</h2><p>Diperbarui 13 Desember 2026.</p><h3>Informasi yang dikumpulkan</h3><p>Nisacat tidak meminta pembuatan akun. NisaCat dapat memproses link dari TikTok, Instagram, YouTube, Facebook, X, dan Pinterest. Link yang Anda proses dikirim dari perangkat Anda ke layanan Nisacat di Cloudflare Workers untuk diambil datanya, dan dapat diteruskan ke penyedia data pihak ketiga. Jika Anda menghubungi kami, kami menerima nomor atau email serta isi pesan Anda.</p><h3>Penggunaan data</h3><p>Data kontak hanya digunakan untuk membalas pesan Anda.</p><h3>Cookies</h3><p>Nisacat tidak memasang cookies sendiri.</p><h3>Keamanan</h3><p>Kami berupaya menjaga data Anda, tetapi tidak ada layanan internet yang sepenuhnya bebas risiko.</p><h3>Layanan pihak ketiga</h3><p>Situs memakai Cloudflare Workers, penyedia data pihak ketiga, server media TikTok, Google Fonts, dan cdnjs. Penyedia tersebut dan penyedia hosting dapat menerima alamat IP Anda. Tombol dukungan membuka Sociabuzz. WhatsApp, email, dan Sociabuzz mengikuti kebijakan masing-masing.</p><h3>Hak pengguna</h3><p>Anda dapat meminta melihat, memperbaiki, atau menghapus data yang pernah Anda kirim.</p><h3>Kontak</h3><p>Kirim pertanyaan privasi ke <a href="mailto:adrianskuy17@gmail.com">adrianskuy17@gmail.com</a>.</p></article></section>
+<section class="halaman" id="hal-privasi" hidden><article><button type="button" class="kembali" data-buka="home">← Kembali</button><h2>Privacy Policy</h2><p>Diperbarui 18 Desember 2026.</p><h3>Informasi yang dikumpulkan</h3><p>Nisacat tidak meminta pembuatan akun. NisaCat dapat memproses link dari TikTok, Instagram, YouTube, Facebook, X, dan Pinterest. Link yang Anda proses dikirim dari perangkat Anda ke layanan Nisacat di Cloudflare Workers untuk diambil datanya, dan dapat diteruskan ke penyedia data pihak ketiga. Jika Anda menghubungi kami, kami menerima nomor atau email serta isi pesan Anda.</p><h3>Penggunaan data</h3><p>Data kontak hanya digunakan untuk membalas pesan Anda.</p><h3>Cookies</h3><p>Nisacat tidak memasang cookies sendiri. Penyedia iklan pihak ketiga dapat menggunakan cookies atau teknologi serupa sesuai kebijakan mereka.</p><h3>Keamanan</h3><p>Kami berupaya menjaga data Anda, tetapi tidak ada layanan internet yang sepenuhnya bebas risiko.</p><h3>Layanan pihak ketiga</h3><p>Situs memakai Cloudflare Workers, penyedia data pihak ketiga, server media TikTok, Google Fonts, cdnjs, dan skrip iklan dari quarrelsomebitter.com. Penyedia tersebut dan penyedia hosting dapat menerima alamat IP serta informasi browser Anda. Tombol dukungan membuka Sociabuzz. WhatsApp, email, dan Sociabuzz mengikuti kebijakan masing-masing.</p><h3>Hak pengguna</h3><p>Anda dapat meminta melihat, memperbaiki, atau menghapus data yang pernah Anda kirim.</p><h3>Kontak</h3><p>Kirim pertanyaan privasi ke <a href="mailto:adrianskuy17@gmail.com">adrianskuy17@gmail.com</a>.</p></article></section>
 <section class="halaman" id="hal-ketentuan" hidden><article><button type="button" class="kembali" data-buka="home">← Kembali</button><h2>Terms of Service</h2><h3>Penggunaan yang diizinkan</h3><p>Gunakan Nisacat hanya untuk konten milik Anda atau konten yang boleh Anda unduh dengan izin pemiliknya.</p><h3>Hak cipta</h3><p>Hak atas konten tetap milik pemiliknya. Jangan mengunggah ulang atau menjualnya tanpa izin.</p><h3>Ketentuan platform</h3><p>Anda wajib mematuhi ketentuan platform asal konten.</p><h3>Ketersediaan layanan</h3><p>NisaCat mendukung link TikTok, Instagram, YouTube, Facebook, X, dan Pinterest. Layanan dapat berubah atau berhenti, dan tidak semua link dapat diproses.</p><h3>Tanggung jawab</h3><p>Anda bertanggung jawab atas penggunaan hasil unduhan.</p></article></section>
 <section class="halaman" id="hal-kontak" hidden><article><button type="button" class="kembali" data-buka="home">← Kembali</button><h2>Kontak</h2><div class="kontak">Adrian / Nisacat<br>WhatsApp: +6285134662506<br>Email: adrianskuy17@gmail.com
 <a href="https://wa.me/6285134662506" target="_blank" rel="noopener">Chat WhatsApp</a>
@@ -238,11 +253,6 @@ header{grid-column:1/-1}
 <button type="button" class="item" data-buka="kontak">Kontak</button>
 </nav>
 </div>
-
-<section class="zona-iklan" id="zonaIklan" aria-label="Iklan" aria-hidden="true">
-  <div class="isi-iklan" id="isiIklan"></div>
-  <button type="button" class="tutup-iklan" id="tutupIklan" aria-label="Tutup iklan">Tutup ×</button>
-</section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
@@ -473,37 +483,6 @@ document.querySelectorAll('[data-buka]').forEach(b => b.onclick = () => {
   location.hash = b.dataset.buka;
 });
 
-const zonaIklan = $('zonaIklan');
-const inputLink = $('link');
-let iklanDimuat = false;
-let iklanDitutup = false;
-function tampilkanIklan(){
-  if(iklanDitutup || !inputLink.value.trim()) return;
-  zonaIklan.classList.add('tampil');
-  zonaIklan.setAttribute('aria-hidden', 'false');
-  if(iklanDimuat) return;
-  iklanDimuat = true;
-  const pemuatIklan = document.createElement('script');
-  pemuatIklan.textContent = String.raw`(function(avztv){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = avztv || {};
-s.src = "\/\/quarrelsomebitter.com\/b.XRVFsXdCG\/l\/0_YlWEcN\/Seum\/9au\/ZhUqlikIPATdcO3eMPzwcm3eN\/j-E\/tGNizwcLzpNxzFcT2mN\/Qp";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})`;
-  $('isiIklan').appendChild(pemuatIklan);
-}
-inputLink.addEventListener('input', tampilkanIklan);
-inputLink.addEventListener('paste', () => setTimeout(tampilkanIklan, 0));
-$('tutupIklan').addEventListener('click', () => {
-  iklanDitutup = true;
-  zonaIklan.classList.remove('tampil');
-  zonaIklan.setAttribute('aria-hidden', 'true');
-  inputLink.focus({preventScroll:true});
-});
 </script>
 
 <!-- Gambar gelombang dari referensi (baris panjang, tidak perlu diedit) -->
