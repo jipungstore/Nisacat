@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 945" role="img" aria-labelledby="title description">
+  <title id="title">Donasi untuk Anak Yatim</title>
+  <desc id="description">Donasi sekarang melalui Sociabuzz. Dokumentasi penyaluran donasi akan dibagikan secara transparan.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#c5e5ff"/>
+    </linearGradient>
+    <linearGradient id="button" x1="0" y1="0" x2="1" y2=".3">
+      <stop stop-color="#ff7614"/>
+      <stop offset="1" stop-color="#ffae12"/>
+    </linearGradient>
+    <linearGradient id="heading" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#ff6800"/>
+      <stop offset="1" stop-color="#ff9b00"/>
+    </linearGradient>
+    <filter id="shadow" x="-.1" y="-.2" width="1.2" height="1.5">
+      <feDropShadow dx="0" dy="20" stdDeviation="17" flood-color="#3c78a7" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <rect x="19" y="45" width="1634" height="840" rx="72" fill="url(#background)"/>
+  <path d="M20 711C294 557 422 623 671 673S1094 794 1316 496s302-304 337-314v703H20Z" fill="#fff" opacity=".34"/>
+  <path d="M947 884c302-98 466-359 706-476v477H947Z" fill="#85caff" opacity=".3"/>
+  <g fill="none" stroke="#ff9b00" stroke-linecap="round" stroke-width="6">
+    <path d="M328 177h366M986 177h365"/>
+    <path d="M840 236 778 173a39 39 0 0 1 56-55l6 8 7-8a39 39 0 0 1 56 55Z" stroke-width="12"/>
+  </g>
+  <text x="840" y="365" fill="url(#heading)" font-family="Arial, sans-serif" font-size="108" font-weight="800" text-anchor="middle" letter-spacing="-5">Donasi untuk Anak Yatim</text>
+  <g filter="url(#shadow)">
+    <rect x="289" y="444" width="1092" height="211" rx="106" fill="url(#button)"/>
+    <rect x="291" y="446" width="1088" height="207" rx="104" fill="none" stroke="#ffbf27" stroke-width="4"/>
+  </g>
+  <text x="816" y="579" fill="#fff" font-family="Arial, sans-serif" font-size="86" font-weight="700" text-anchor="middle">Donasi Sekarang</text>
+  <path d="m1251 520 31 34-31 34" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"/>
+  <text x="840" y="752" fill="#09294f" font-family="Arial, sans-serif" font-size="62" font-weight="600" text-anchor="middle">Donasi melalui Sociabuzz</text>
+  <text x="840" y="807" fill="#09294f" font-family="Arial, sans-serif" font-size="34" font-weight="600" text-anchor="middle">Kami akan membagikan dokumentasi penyaluran donasi</text>
+  <text x="840" y="850" fill="#09294f" font-family="Arial, sans-serif" font-size="34" font-weight="600" text-anchor="middle">bersama anak-anak yatim sebagai bentuk transparansi dan pertanggungjawaban</text>
+</svg>
