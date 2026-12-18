@@ -86,8 +86,16 @@ h3{font-size:16px;font-weight:500;margin-bottom:4px}
 .akun{display:flex;gap:10px;align-items:center;margin:14px 0}
 .akun img{width:44px;height:44px;border-radius:50%}
 .akun span{display:block;color:#a86b88;font-size:13px}
-.hasil p,.hasil>a{display:block;font-size:14px;line-height:1.6;color:#7a4a63;margin:10px 0;overflow-wrap:anywhere}
+.hasil p,.hasil>a,#hStatus{display:block;font-size:14px;line-height:1.6;color:#7a4a63;margin:10px 0;overflow-wrap:anywhere}
 .hasil a{color:#e0317f}
+.panah-unduh{color:#e0317f;font-size:1.35em;font-weight:700;vertical-align:-.05em}
+.panduan-unduh{margin-top:10px;padding:12px;border-radius:12px;background:#fff0f6;color:#7a4a63}
+.panduan-unduh p{margin:6px 0}
+.judul-opsi-kedua{margin:16px 0 0;text-align:center;font-size:14px;font-weight:500;color:#7a4a63}
+.tutorial-opsi-kedua{margin-top:12px}
+.tutorial-opsi-kedua figure{margin:12px 0}
+.tutorial-opsi-kedua img{display:block;width:100%;height:auto;border-radius:12px}
+.tutorial-opsi-kedua figcaption{margin-top:6px;font-size:13px;line-height:1.5;color:#7a4a63}
 .aksi{color:#fff;display:block;width:100%;min-height:48px;margin-top:10px;border-radius:14px;background:linear-gradient(105deg,#ff6fae,#e0317f);font-weight:500}
 button:disabled{opacity:.6}
 .hakcipta{max-width:480px;margin:0 auto;padding:18px 20px 24px;border-top:1px solid #ffd0e3;text-align:center;font-size:12px;line-height:1.7;color:#a86b88}
@@ -167,7 +175,23 @@ header{grid-column:1/-1}
   <button type="button" class="aksi" id="bVideo">Download Tanpa Watermark</button>
   <button type="button" class="aksi" id="bAudio">Download MP3</button>
   <button type="button" class="aksi" id="bBagi">Bagikan</button>
-  <p id="hStatus" role="status"></p>
+  <p class="judul-opsi-kedua">Jika pengunduhan Gagal pilih Opsi ke 2</p>
+  <button type="button" class="aksi" id="bOpsiKedua" aria-expanded="false" aria-controls="tutorialOpsiKedua">OPSI KE 2</button>
+  <div class="tutorial-opsi-kedua" id="tutorialOpsiKedua" hidden>
+    <figure>
+      <img src="assets/tutorial-opsi-2-buka-file.jpg" alt="Panah merah menunjukkan tautan Buka file di tab baru">
+      <figcaption>Tekan “Buka file di tab baru”.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/tutorial-opsi-2-menu.jpg" alt="Panah merah menunjukkan menu titik tiga pada pemutar video">
+      <figcaption>Di tab video, tekan menu titik tiga.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/tutorial-opsi-2-download.jpg" alt="Panah merah menunjukkan pilihan Download pada menu video">
+      <figcaption>Pilih “Download” untuk menyimpan video.</figcaption>
+    </figure>
+  </div>
+  <div id="hStatus" role="status"></div>
 </section>
 <section class="tutorial" id="tutorial">
   <h2>Cara Menggunakan Nisa<span>cat</span></h2>
@@ -344,14 +368,44 @@ async function simpan(tombol, url, nama){
     s.textContent = 'File dikirim ke folder Download.';
   }catch(e){
     s.textContent = 'Unduhan langsung gagal. ';
+    const panah = document.createElement('span');
+    panah.className = 'panah-unduh';
+    panah.setAttribute('aria-hidden', 'true');
+    panah.textContent = '➜ ';
     const a = s.appendChild(document.createElement('a'));
     a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Buka file di tab baru';
+    s.insertBefore(panah, a);
+
+    const panduan = document.createElement('div');
+    panduan.className = 'panduan-unduh';
+    panduan.hidden = true;
+    const langkah1 = document.createElement('p');
+    langkah1.append(document.createTextNode('Di tab video, ketuk '));
+    const panahMenu = document.createElement('span');
+    panahMenu.className = 'panah-unduh';
+    panahMenu.setAttribute('aria-hidden', 'true');
+    panahMenu.textContent = '➜ ';
+    langkah1.append(panahMenu, document.createTextNode('⋮ (titik tiga) pada pojok kanan atas browser.'));
+    const panahLangkah = document.createElement('span');
+    panahLangkah.className = 'panah-unduh';
+    panahLangkah.setAttribute('aria-hidden', 'true');
+    panahLangkah.textContent = '➜ ';
+    const langkah2 = document.createElement('p');
+    langkah2.append(panahLangkah, document.createTextNode('Pilih Download.'));
+    panduan.append(langkah1, langkah2);
+    s.append(panduan);
+    a.addEventListener('click', () => { panduan.hidden = false; }, { once: true });
   }
   tombol.disabled = false;
 }
 $('link').addEventListener('input', () => { tandai(); $('pesan').textContent = ''; });
 $('link').addEventListener('keydown', e => { if(e.key === 'Enter') proses(); });
 $('unduh').onclick = proses;
+$('bOpsiKedua').onclick = () => {
+  const panel = $('tutorialOpsiKedua');
+  panel.hidden = !panel.hidden;
+  $('bOpsiKedua').setAttribute('aria-expanded', String(!panel.hidden));
+};
 
 const menu = buka => $('tirai').classList.toggle('buka', buka);
 $('bukaMenu').onclick = () => menu(true);
