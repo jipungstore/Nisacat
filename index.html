@@ -43,6 +43,8 @@ header>*{position:absolute}
 .unduh{color:#fff;flex:none;width:calc(var(--u) * 293);border-radius:calc(var(--u) * 40);background:linear-gradient(105deg,#ff6fae,#f54e97 50%,#e0317f);display:flex;align-items:center;justify-content:center;gap:calc(var(--u) * 21);font-weight:500;font-size:max(13px,calc(var(--u) * 33))}
 .unduh:active{filter:brightness(1.2)}
 .unduh svg{width:calc(var(--u) * 45)}
+.unduh.is-loading::after,.aksi.is-loading::after{content:"";flex:none;width:18px;height:18px;border:3px solid transparent;border-top-color:#39d98a;border-right-color:#ff69b4;border-radius:50%;animation:putar-loading .8s linear infinite}
+@keyframes putar-loading{to{transform:rotate(360deg)}}
 .platform{display:flex;justify-content:center;gap:calc(var(--u) * 66);margin-top:calc(var(--u) * 68);list-style:none}
 .platform li{width:calc(var(--u) * 58);height:calc(var(--u) * 58);display:flex;align-items:center;justify-content:center;font-size:calc(var(--u) * 52);color:#e0317f;opacity:.85;transition:opacity .2s}
 .platform.pilih li{opacity:.25}
@@ -313,6 +315,7 @@ async function proses(){
   if(!/^https?:/i.test(link)) link = 'https://' + link;
   $('hasil').hidden = true;
   $('unduh').disabled = true;
+  $('unduh').classList.add('is-loading');
   pesan('Memproses link...');
   try{
     tampilkan(await AMBIL[k](link), link, k);
@@ -322,6 +325,7 @@ async function proses(){
     pesan(e.message || 'Gagal memproses. Pastikan postingannya publik dan linknya benar.');
   }finally{
     $('unduh').disabled = false;
+    $('unduh').classList.remove('is-loading');
   }
 }
 
@@ -357,7 +361,7 @@ function tampilkan(d, link, platform){
 
 async function simpan(tombol, url, nama){
   const s = $('hStatus');
-  tombol.disabled = true; s.hidden = false; s.textContent = 'Mengunduh...';
+  tombol.disabled = true; tombol.classList.add('is-loading'); s.hidden = false; s.textContent = 'Mengunduh...';
   try{
     const r = await fetch(url);
     if(!r.ok) throw new Error(r.status);
@@ -397,7 +401,7 @@ async function simpan(tombol, url, nama){
     s.append(panduan);
     a.addEventListener('click', () => { panduan.hidden = false; }, { once: true });
   }
-  tombol.disabled = false;
+  tombol.disabled = false; tombol.classList.remove('is-loading');
 }
 $('link').addEventListener('input', () => { tandai(); $('pesan').textContent = ''; });
 $('link').addEventListener('keydown', e => { if(e.key === 'Enter') proses(); });
