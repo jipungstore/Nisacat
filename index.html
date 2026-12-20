@@ -43,7 +43,11 @@ header>*{position:absolute}
 .unduh{color:#fff;flex:none;width:calc(var(--u) * 293);border-radius:calc(var(--u) * 40);background:linear-gradient(105deg,#ff6fae,#f54e97 50%,#e0317f);display:flex;align-items:center;justify-content:center;gap:calc(var(--u) * 21);font-weight:500;font-size:max(13px,calc(var(--u) * 33))}
 .unduh:active{filter:brightness(1.2)}
 .unduh svg{width:calc(var(--u) * 45)}
-.unduh.is-loading::after,.aksi.is-loading::after{content:"";flex:none;width:18px;height:18px;border:3px solid transparent;border-top-color:#39d98a;border-right-color:#ff69b4;border-radius:50%;animation:putar-loading .8s linear infinite}
+.pemuat{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(255,255,255,.55)}
+.pemutar{position:relative;width:84px;height:84px;border:8px solid transparent;border-top-color:#39d98a;border-right-color:#ff69b4;border-bottom-color:#39d98a;border-left-color:#ff69b4;border-radius:50%;animation:putar-loading .8s linear infinite;filter:drop-shadow(0 3px 8px rgba(58,26,43,.18))}
+.pemutar::before,.pemutar::after{content:"";position:absolute;border:6px solid transparent;border-radius:50%}
+.pemutar::before{inset:8px;border-top-color:#ff69b4;border-right-color:#39d98a;border-bottom-color:#ff69b4;border-left-color:#39d98a;animation:putar-loading 1.15s linear infinite reverse}
+.pemutar::after{inset:23px;border-width:4px;border-top-color:#39d98a;border-bottom-color:#ff69b4;animation:putar-loading .55s linear infinite}
 @keyframes putar-loading{to{transform:rotate(360deg)}}
 .platform{display:flex;justify-content:center;gap:calc(var(--u) * 66);margin-top:calc(var(--u) * 68);list-style:none}
 .platform li{width:calc(var(--u) * 58);height:calc(var(--u) * 58);display:flex;align-items:center;justify-content:center;font-size:calc(var(--u) * 52);color:#e0317f;opacity:.85;transition:opacity .2s}
@@ -126,6 +130,8 @@ header{grid-column:1/-1}
   <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset=".15" stop-color="#009dff"/><stop offset=".9" stop-color="#7a0cff"/></linearGradient>
   <symbol id="logo" viewBox="0 0 157 144"><path d="M18 48V14Q18 4 27 9L58 32H99L130 9Q139 4 139 14V118Q139 138 119 138H38Q18 138 18 118Z" fill="#ff5fa2"/><g fill="#fff"><circle cx="52" cy="78" r="9"/><circle cx="105" cy="78" r="9"/><path d="M71 93H86L78.5 102Z"/></g><path d="M30 99H50M30 113H50M107 99H127M107 113H127" stroke="#fff" stroke-width="5" stroke-linecap="round"/></symbol>
 </svg>
+
+<div class="pemuat" id="pemuat" role="status" aria-label="Sedang memproses" hidden><span class="pemutar" aria-hidden="true"></span></div>
 
 <main class="lobby" id="home">
   <div class="gelombang atas"></div>
@@ -305,6 +311,8 @@ const AMBIL = Object.fromEntries(
   AKTIF.map(platform => [platform, link => ambilDariWorker(platform, link)])
 );
 
+function tampilkanLoading(aktif){ $('pemuat').hidden = !aktif; }
+
 async function proses(){
   if($('dok').classList.contains('ikut')) scrollTo({top:0, behavior:'smooth'});
   const k = tandai(), pesan = t => $('pesan').textContent = t;
@@ -315,7 +323,7 @@ async function proses(){
   if(!/^https?:/i.test(link)) link = 'https://' + link;
   $('hasil').hidden = true;
   $('unduh').disabled = true;
-  $('unduh').classList.add('is-loading');
+  tampilkanLoading(true);
   pesan('Memproses link...');
   try{
     tampilkan(await AMBIL[k](link), link, k);
@@ -325,7 +333,7 @@ async function proses(){
     pesan(e.message || 'Gagal memproses. Pastikan postingannya publik dan linknya benar.');
   }finally{
     $('unduh').disabled = false;
-    $('unduh').classList.remove('is-loading');
+    tampilkanLoading(false);
   }
 }
 
@@ -361,7 +369,7 @@ function tampilkan(d, link, platform){
 
 async function simpan(tombol, url, nama){
   const s = $('hStatus');
-  tombol.disabled = true; tombol.classList.add('is-loading'); s.hidden = false; s.textContent = 'Mengunduh...';
+  tombol.disabled = true; tampilkanLoading(true); s.hidden = false; s.textContent = 'Mengunduh...';
   try{
     const r = await fetch(url);
     if(!r.ok) throw new Error(r.status);
@@ -401,7 +409,7 @@ async function simpan(tombol, url, nama){
     s.append(panduan);
     a.addEventListener('click', () => { panduan.hidden = false; }, { once: true });
   }
-  tombol.disabled = false; tombol.classList.remove('is-loading');
+  tombol.disabled = false; tampilkanLoading(false);
 }
 $('link').addEventListener('input', () => { tandai(); $('pesan').textContent = ''; });
 $('link').addEventListener('keydown', e => { if(e.key === 'Enter') proses(); });
