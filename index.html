@@ -136,6 +136,11 @@ header{grid-column:1/-1}
 .lang-menu button b{color:#e0317f;font-size:11px}
 #google_translate_element{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden}
 
+/* Sembunyikan banner/branding Google Translate di bagian atas halaman */
+.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate{display:none!important;visibility:hidden!important;height:0!important}
+html,body{top:0!important}
+body > .skiptranslate{display:none!important}
+
 </style>
 </head>
 <body>
