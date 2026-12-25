@@ -363,7 +363,7 @@ async function proses(){
 function tampilkan(d, link, platform){
   const isi = (id, teks) => { $(id).textContent = teks || ''; $(id).hidden = !teks; };
   const gambar = (id, u) => { $(id).hidden = !u; if(u) $(id).src = u; };
-  const opsiKeduaTersedia = platform !== 'pinterest';
+  const opsiKeduaTersedia = platform === 'pinterest';
   $('judulOpsiKedua').hidden = !opsiKeduaTersedia;
   $('bOpsiKedua').hidden = !opsiKeduaTersedia;
   $('tutorialOpsiKedua').hidden = true;
